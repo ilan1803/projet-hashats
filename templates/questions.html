@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"> <head>
+    <meta charset="UTF-8">
+    <title>שאלות על חש"ץ</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 0; padding: 20px; background-color: #f9f9f9; direction: rtl; }
+        .container { max-width: 700px; margin: 0 auto; background-color: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h1, h2 { text-align: center; color: #333; }
+        form { display: flex; flex-direction: column; }
+        label { margin-top: 10px; font-weight: bold; }
+        textarea { margin-top: 5px; padding: 10px; border-radius: 5px; border: 1px solid #ccc; min-height: 100px; font-size: 1.1em; font-family: Arial, sans-serif; }
+        button { margin-top: 20px; padding: 12px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        nav { text-align: center; margin-bottom: 20px; }
+        nav a { padding: 10px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; }
+        #result-zone { margin-top: 30px; border-top: 2px solid #eee; padding-top: 20px; }
+        #result-zone .question-asked { background-color: #e9f5ff; border-right: 5px solid #007bff; padding: 15px; border-radius: 5px; margin-bottom: 15px; }
+        #result-zone .answer-received { background-color: #f0f0f0; padding: 15px; border-radius: 5px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <nav>
+        <a href="/">חזרה לטקסט החוק</a>
+    </nav>
+
+    <h1>הזן את שאלתך</h1>
+
+    <form action="/ask" method="post">
+        <label for="question">השאלה שלך:</label>
+        <textarea id="question" name="user_question" placeholder="כתוב את שאלתך כאן..."></textarea>
+        <button type="submit">שלח</button>
+    </form>
+
+    {% if question and answer %}
+    <div id="result-zone">
+        <h2>תוצאה</h2>
+        <div class="question-asked">
+            <strong>השאלה שלך:</strong>
+            <p>{{ question }}</p>
+        </div>
+        <div class="answer-received">
+            <strong>תשובת העוזר:</strong>
+            <p>{{ answer }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+</body>
+</html>
